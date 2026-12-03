@@ -7,19 +7,37 @@ import { DEFAULT_COLORS } from "./data/colors.js";
 
 export const GameContext = createContext(null);
 
+// Read a saved value from the browser, or use the fallback if nothing is saved yet.
+
+function load(key, fallback) {
+  return JSON.parse(localStorage.getItem(key)) ?? fallback;
+}
+
 export function GameProvider({ children }) {
   // ----- Player -----
-  const [user, setUser] = useState(""); // "" means Guest (simulated login)
-  const [points, setPoints] = useState(0);
+  const [user, setUser] = useState(() => load("user", "")); // "" means Guest (simulated login)
+  const [points, setPoints] = useState(() => load("points", 0));
 
   // ----- Lists -----
-  const [tasks, setTasks] = useState([]); // { id, title, rewarded }
-  const [owned, setOwned] = useState([]); // upgrade ids, like "sword"
-  const [sessions, setSessions] = useState([]); // { id, minutes, points }
+  const [tasks, setTasks] = useState(() => load("tasks", [])); // { id, title, rewarded }
+  const [owned, setOwned] = useState(() => load("owned", [])); // upgrade ids, like "sword"
+  const [sessions, setSessions] = useState(() => load("sessions", [])); // { id, minutes, points }
 
   // ----- Settings -----
-  const [goal, setGoal] = useState(DEFAULT_GOAL); // minutes
-  const [colors, setColors] = useState(DEFAULT_COLORS); // { skin, shirt, sleeves, pants, cape }
+  const [goal, setGoal] = useState(() => load("goal", DEFAULT_GOAL)); // minutes
+  const [colors, setColors] = useState(() => load("colors", DEFAULT_COLORS)); // { skin, shirt, sleeves, pants, cape }
+
+  // ----- Saving -----
+  // Runs after any of these change. The running timer is not saved.
+  useEffect(() => {
+    localStorage.setItem("user", JSON.stringify(user));
+    localStorage.setItem("points", JSON.stringify(points));
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+    localStorage.setItem("owned", JSON.stringify(owned));
+    localStorage.setItem("sessions", JSON.stringify(sessions));
+    localStorage.setItem("goal", JSON.stringify(goal));
+    localStorage.setItem("colors", JSON.stringify(colors));
+  }, [user, points, tasks, owned, sessions, goal, colors]);
 
   // ----- Timer -----
   // startedAt: when the current run began (null while stopped or paused)

@@ -29,7 +29,7 @@ the Tasks page ("Quest board"). It is free and needs no key or setup.
 | Question | Answer |
 | --- | --- |
 | How are points earned? | 1 point per full minute of focus, paid when you press **Finish**. A task pays 10 points when completed. |
-| Pause, cancel, reload? | Pause stops the clock and Resume continues. Cancel pays nothing. A reload resets everything (no saving yet). |
+| Pause, cancel, reload? | Pause stops the clock and Resume continues. Cancel pays nothing. Progress is saved in this browser (localStorage). A reload resets an unfinished timer. |
 | No repeat points? | Each task has a `rewarded` flag. Once it is true, the task never pays again. |
 | Upgrades? | Iron Sword (20), Oak Shield (40), Hero's Cape (60). Each can be bought once and shows on the hero. |
 
@@ -66,7 +66,7 @@ src/
 
 ## What I would build next
 
-Saving progress between visits, scheduled breaks inside a session, a calendar, and bosses to
+Syncing progress across devices, scheduled breaks inside a session, a calendar, and bosses to
 fight with your gear. Later: a community page and a store.
 
 ## AI use

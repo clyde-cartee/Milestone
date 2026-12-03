@@ -69,7 +69,7 @@ export default function Settings() {
             <li>Cancel ends the session with no points.</li>
             <li>Completing a task earns {TASK_REWARD} points, and each task pays only once.</li>
             <li>Each upgrade can be bought once.</li>
-            <li>This is a demo: reloading the page resets your progress.</li>
+            <li>Progress is saved in this browser. A reload resets only a timer that has not been finished.</li>
           </ul>
         </section>
       </div>
