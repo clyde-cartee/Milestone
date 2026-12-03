@@ -1,0 +1,744 @@
+/* index.css: every style for Time Dungeon, in one file.
+   Sections: 1 Theme  2 Base  3 Buttons  4 Landing  5 App frame  6 Cards and lists
+             7 Forms  8 Hero drawing  9 Upgrades  10 Motion  11 Responsive
+   Patterns from: Lecture 03 (box model, flexbox, grid, media queries) and
+   Lecture 14 (contrast, spacing scale, palette roles, focus-visible).
+   Not from the modules: transition, @keyframes and prefers-reduced-motion (section 10). */
+
+/* ---------- 1. Theme ---------- */
+:root {
+  color-scheme: dark;
+
+  /* palette: 60 background, 30 cards, 10 accent */
+  --deep: #11111f;
+  --panel: #1c1a30;
+  --panel-edge: #34305a;
+  --ink: #f6f3ff;
+  --muted: #b7b2ca;
+  --violet: #bba6ff;
+  --violet-strong: #9d79ff;
+  --amber: #ffc95c;
+  --success: #7ee2a8;
+  --error: #ff8f8f;
+
+  /* spacing scale: steps of 8 */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-6: 48px;
+
+  --radius: 10px;
+}
+
+/* ---------- 2. Base ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  font-family: "DM Sans", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 50% 115%, rgba(122, 88, 203, 0.28), transparent 40%),
+    linear-gradient(145deg, #161425 0%, #0d0d18 62%, #151324 100%);
+  background-attachment: fixed;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 var(--space-2);
+  font-family: "Cinzel", Georgia, serif;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 2rem;
+}
+
+h2 {
+  font-size: 1.3rem;
+}
+
+h3 {
+  font-size: 1.1rem;
+}
+
+p {
+  margin: 0 0 var(--space-2);
+  max-width: 70ch;
+}
+
+a {
+  color: var(--violet);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+/* ---------- 3. Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid var(--panel-edge);
+  border-radius: 8px;
+  color: var(--ink);
+  background: #2a2745;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.btn:hover {
+  background: #36325a;
+  transform: translateY(-2px);
+}
+
+.btn--primary {
+  border-color: #d7bdff;
+  color: #181423;
+  background: linear-gradient(135deg, #eadcff 0%, #bba2ff 100%);
+}
+
+.btn--primary:hover {
+  background: linear-gradient(135deg, #f3eaff 0%, #c9b5ff 100%);
+}
+
+.btn--ghost {
+  background: transparent;
+}
+
+.btn--big {
+  min-height: 56px;
+  padding: 14px 28px;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  align-items: center;
+}
+
+.btn-row--center {
+  justify-content: center;
+  margin-bottom: var(--space-2);
+}
+
+/* ---------- 4. Landing ---------- */
+.landing {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-2);
+}
+
+.start-screen {
+  text-align: center;
+  margin-bottom: var(--space-6);
+}
+
+.start-screen h1 {
+  font-size: clamp(3rem, 10vw, 6.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  margin-bottom: var(--space-3);
+}
+
+.start-screen h1 span,
+.logo span {
+  color: var(--violet);
+}
+
+.start-screen .description,
+.start-screen .muted {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.description {
+  max-width: 560px;
+  color: var(--muted);
+  font-size: 1.1rem;
+  margin-bottom: var(--space-4);
+}
+
+.eyebrow {
+  margin-bottom: var(--space-1);
+  color: var(--amber);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.brand-mark {
+  width: 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto var(--space-3);
+  border: 1px solid rgba(255, 201, 92, 0.3);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 201, 92, 0.13), rgba(255, 201, 92, 0.02) 68%);
+}
+
+.brand-mark__hourglass {
+  position: relative;
+  width: 30px;
+  height: 42px;
+  display: block;
+  border-left: 3px solid var(--amber);
+  border-right: 3px solid var(--amber);
+  clip-path: polygon(0 0, 100% 0, 74% 42%, 100% 100%, 0 100%, 26% 42%);
+  background: linear-gradient(180deg, rgba(255, 201, 92, 0.35), rgba(255, 201, 92, 0.06));
+  animation: flip 6s ease-in-out infinite;
+}
+
+.brand-mark__sand {
+  position: absolute;
+  left: 50%;
+  bottom: 7px;
+  width: 6px;
+  height: 6px;
+  transform: translateX(-50%) rotate(45deg);
+  background: #ffe6a2;
+}
+
+.how-it-works h2 {
+  text-align: center;
+}
+
+.steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+}
+
+.steps li {
+  padding: var(--space-3);
+  border: 1px solid var(--panel-edge);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.step-icon {
+  font-size: 2rem;
+}
+
+/* ---------- 5. App frame ---------- */
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border-bottom: 1px solid var(--panel-edge);
+  background: rgba(17, 17, 31, 0.85);
+}
+
+.logo {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.app-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.app-nav a {
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.app-nav a:hover {
+  color: var(--ink);
+  background: #2a2745;
+}
+
+/* NavLink adds the class "active" to the current page (Lecture 18) */
+.app-nav a.active {
+  color: var(--ink);
+  font-weight: bold;
+  background: #2a2745;
+  box-shadow: inset 0 -3px 0 var(--amber);
+}
+
+.player-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.player-bar p {
+  margin: 0;
+}
+
+.points-badge {
+  padding: 6px 14px;
+  border: 2px solid var(--amber);
+  border-radius: 999px;
+  color: var(--amber);
+  font-weight: 700;
+}
+
+.timer-badge {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #23402f;
+  color: var(--success);
+  font-size: 0.9rem;
+}
+
+.app-main {
+  flex: 1;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-2);
+}
+
+.app-footer {
+  padding: var(--space-2);
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.app-footer p {
+  margin: 0 auto;
+}
+
+/* ---------- 6. Cards and lists ---------- */
+.card {
+  padding: var(--space-3);
+  border: 1px solid var(--panel-edge);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.dashboard-grid,
+.two-col,
+.upgrade-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--space-2);
+}
+
+.list-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 12px 0;
+  border-bottom: 1px solid var(--panel-edge);
+}
+
+.list-row.is-done > span:first-child {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.rules {
+  padding-left: var(--space-3);
+  margin: 0;
+}
+
+.rules li {
+  margin-bottom: var(--space-1);
+}
+
+.timer-clock {
+  margin: 0 0 var(--space-1);
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: var(--amber);
+}
+
+progress {
+  width: 100%;
+  height: 12px;
+  margin: var(--space-1) 0 var(--space-2);
+  accent-color: var(--amber);
+}
+
+.loading {
+  color: var(--violet);
+}
+
+/* ---------- 7. Forms ---------- */
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: var(--space-3) var(--space-2);
+}
+
+.auth-card {
+  width: min(440px, 100%);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-bottom: var(--space-1);
+}
+
+label {
+  font-weight: 600;
+}
+
+input {
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #5a5488;
+  border-radius: 8px;
+  color: var(--ink);
+  background: #141325;
+  font: inherit;
+}
+
+input[aria-invalid="true"] {
+  border: 2px solid var(--error);
+}
+
+.error {
+  min-height: 1.5em;
+  margin: 0;
+  color: var(--error);
+  font-size: 0.95rem;
+}
+
+.success {
+  min-height: 1.5em;
+  color: var(--success);
+  font-weight: 600;
+}
+
+/* ---------- 8. Hero drawing ---------- */
+.hero-card {
+  margin: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--panel-edge);
+  border-radius: var(--radius);
+  background: radial-gradient(circle at 50% 40%, #3a3560, var(--panel) 70%);
+  text-align: center;
+}
+
+.hero-stage {
+  position: relative;
+  height: 230px;
+  margin-bottom: var(--space-2);
+}
+
+.hero {
+  position: relative;
+  width: 140px;
+  height: 200px;
+  margin: 0 auto;
+  animation: idle 3s ease-in-out infinite;
+}
+
+.hero > span {
+  position: absolute;
+  display: block;
+}
+
+.hero__head {
+  left: 45px;
+  top: 22px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #1f9d55;
+  box-shadow: inset -10px -6px 0 rgba(0, 0, 0, 0.15);
+}
+
+/* the white eye */
+.hero__head::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  top: 16px;
+  width: 7px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.hero__hat {
+  left: 52px;
+  top: 6px;
+  z-index: 2;
+  width: 62px;
+  height: 30px;
+  border-radius: 6px 40px 6px 6px;
+  background: #2b2b2b;
+  transform: rotate(-14deg);
+}
+
+.hero__body {
+  left: 38px;
+  top: 70px;
+  width: 64px;
+  height: 62px;
+  border-radius: 24px 24px 12px 12px;
+  background: #e6e6ef;
+}
+
+.hero__arm {
+  top: 78px;
+  width: 16px;
+  height: 52px;
+  border-radius: 8px;
+  background: #19a89a;
+}
+
+.hero__arm--left {
+  left: 26px;
+  transform: rotate(18deg);
+}
+
+.hero__arm--right {
+  left: 98px;
+  transform: rotate(-18deg);
+}
+
+.hero__legs {
+  left: 44px;
+  top: 128px;
+  width: 52px;
+  height: 52px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #4a2511 45%, transparent 45% 55%, #4a2511 55%);
+}
+
+.hero__sword {
+  left: 112px;
+  top: 52px;
+  z-index: 3;
+  width: 8px;
+  height: 80px;
+  border-radius: 4px 4px 2px 2px;
+  background: linear-gradient(180deg, #f2f2f7 75%, var(--amber) 75%);
+  transform: rotate(14deg);
+}
+
+.hero__shield {
+  left: 4px;
+  top: 92px;
+  z-index: 3;
+  width: 42px;
+  height: 50px;
+  border: 4px solid var(--amber);
+  border-radius: 8px 8px 50% 50%;
+  background: #3b6fb6;
+}
+
+.hero__cape {
+  left: 30px;
+  top: 68px;
+  width: 80px;
+  height: 100px;
+  border-radius: 20px 20px 6px 6px;
+  background: #b4232f;
+}
+
+.hero-floor {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  width: 170px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateX(-50%);
+}
+
+.hero-name {
+  margin-bottom: var(--space-1);
+}
+
+.gear-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-1);
+}
+
+.gear-list li {
+  padding: 4px 10px;
+  border: 1px solid var(--amber);
+  border-radius: 999px;
+  color: var(--amber);
+  font-size: 0.9rem;
+}
+
+/* ---------- 9. Upgrades ---------- */
+.upgrade {
+  text-align: center;
+}
+
+.upgrade.is-owned {
+  border-color: var(--amber);
+}
+
+.upgrade-icon {
+  margin: 0 0 var(--space-1);
+  font-size: 3rem;
+}
+
+.price {
+  color: var(--amber);
+  font-weight: 700;
+}
+
+.confirm-card {
+  margin-bottom: var(--space-3);
+  border: 2px solid var(--amber);
+}
+
+/* ---------- 10. Motion ---------- */
+/* The hero breathes while idle */
+@keyframes idle {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* New gear pops onto the hero, so the purchase is easy to notice */
+.gear {
+  animation: equip 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.4) both;
+}
+
+@keyframes equip {
+  from {
+    opacity: 0;
+    scale: 0.2;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+/* The clock glows while it is running, so you can tell at a glance */
+.timer-clock.is-running {
+  animation: glow 2s ease-in-out infinite;
+}
+
+@keyframes glow {
+  50% {
+    text-shadow: 0 0 18px rgba(255, 201, 92, 0.7);
+  }
+}
+
+/* The logo hourglass turns over now and then */
+@keyframes flip {
+  0%,
+  80% {
+    transform: rotate(0);
+  }
+  100% {
+    transform: rotate(180deg);
+  }
+}
+
+/* Respect people who ask for less motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- 11. Responsive: narrow first, then add space ---------- */
+@media (min-width: 700px) {
+  h1 {
+    font-size: 2.5rem;
+  }
+
+  .app-header {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-2) var(--space-4);
+  }
+
+  .steps,
+  .upgrade-grid {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+
+  .two-col {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 1024px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}

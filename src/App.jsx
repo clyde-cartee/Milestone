@@ -1,73 +1,35 @@
-import { useEffect, useRef, useState } from 'react'
+// App.jsx: the map of the whole site. One Route per screen.
+// Pattern from: Lecture 18, steps 5, 7 and 10 (Routes, nested routes, NotFound)
+import { Routes, Route } from "react-router";
+import AppLayout from "./components/AppLayout.jsx";
+import Landing from "./pages/Landing.jsx";
+import Register from "./pages/Register.jsx";
+import Login from "./pages/Login.jsx";
+import Dashboard from "./pages/Dashboard.jsx";
+import Tasks from "./pages/Tasks.jsx";
+import Upgrades from "./pages/Upgrades.jsx";
+import History from "./pages/History.jsx";
+import Settings from "./pages/Settings.jsx";
+import NotFound from "./pages/NotFound.jsx";
 
-function App() {
-  const [screen, setScreen] = useState('start')
-  const headingRef = useRef(null)
-  const startButtonRef = useRef(null)
-
-  useEffect(() => {
-    document.title = screen === 'start' ? 'Time Dungeon' : 'Time Dungeon — Game'
-    headingRef.current?.focus({ preventScroll: true })
-  }, [screen])
-
-  function showGame() {
-    setScreen('game')
-  }
-
-  function showStart() {
-    setScreen('start')
-  }
-
-  useEffect(() => {
-    if (screen === 'start') {
-      startButtonRef.current?.focus({ preventScroll: true })
-    }
-  }, [])
-
+export default function App() {
   return (
-    <main className="game-shell">
-      <div className="sky-glow sky-glow--left" aria-hidden="true" />
-      <div className="sky-glow sky-glow--right" aria-hidden="true" />
+    <Routes>
+      {/* Open screens: no app header */}
+      <Route path="/" element={<Landing />} />
+      <Route path="/register" element={<Register />} />
+      <Route path="/login" element={<Login />} />
 
-      {screen === 'start' ? (
-        <section className="start-screen" aria-labelledby="gameTitle">
-          <div className="brand-mark" aria-hidden="true">
-            <span className="brand-mark__hourglass">
-              <span className="brand-mark__sand" />
-            </span>
-          </div>
+      {/* Game screens: share the AppLayout header and nav */}
+      <Route path="/app" element={<AppLayout />}>
+        <Route index element={<Dashboard />} />
+        <Route path="tasks" element={<Tasks />} />
+        <Route path="upgrades" element={<Upgrades />} />
+        <Route path="history" element={<History />} />
+        <Route path="settings" element={<Settings />} />
+      </Route>
 
-          <p className="eyebrow">A study adventure</p>
-          <h1 id="gameTitle" ref={headingRef} tabIndex="-1">Time <span>Dungeon</span></h1>
-
-          <p className="description">
-            Turn focused study time into adventure. Earn points, customize your hero,
-            and unlock deeper levels with every session.
-          </p>
-
-          <button className="start-button" type="button" onClick={showGame} ref={startButtonRef}>
-            <span>Start Game</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </button>
-
-          <div className="progress-key" aria-label="Game progress features">
-            <span><i className="key-dot key-dot--amber" />Study</span>
-            <span><i className="key-dot key-dot--violet" />Earn</span>
-            <span><i className="key-dot key-dot--blue" />Explore</span>
-          </div>
-        </section>
-      ) : (
-        <section className="game-screen" aria-labelledby="gameScreenTitle">
-          <p className="eyebrow">The adventure begins</p>
-          <h2 id="gameScreenTitle" ref={headingRef} tabIndex="-1">Choose Your First Quest</h2>
-          <p className="description">Your main game screen is ready for the next development phase.</p>
-          <button className="back-button" type="button" onClick={showStart}>Back to Start</button>
-        </section>
-      )}
-    </main>
-  )
+      <Route path="*" element={<NotFound />} />
+    </Routes>
+  );
 }
-
-export default App
