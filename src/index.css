@@ -495,7 +495,7 @@ input[aria-invalid="true"] {
   width: 50px;
   height: 50px;
   border-radius: 50%;
-  background: #1f9d55;
+  background: var(--skin, #1f9d55);
   box-shadow: inset -10px -6px 0 rgba(0, 0, 0, 0.15);
 }
 
@@ -528,7 +528,7 @@ input[aria-invalid="true"] {
   width: 64px;
   height: 62px;
   border-radius: 24px 24px 12px 12px;
-  background: #e6e6ef;
+  background: var(--shirt, #e6e6ef);
 }
 
 .hero__arm {
@@ -536,7 +536,7 @@ input[aria-invalid="true"] {
   width: 16px;
   height: 52px;
   border-radius: 8px;
-  background: #19a89a;
+  background: var(--sleeves, #19a89a);
 }
 
 .hero__arm--left {
@@ -555,7 +555,7 @@ input[aria-invalid="true"] {
   width: 52px;
   height: 52px;
   border-radius: 4px;
-  background: linear-gradient(90deg, #4a2511 45%, transparent 45% 55%, #4a2511 55%);
+  background: linear-gradient(90deg, var(--pants, #4a2511) 45%, transparent 45% 55%, var(--pants, #4a2511) 55%);
 }
 
 .hero__sword {
@@ -586,7 +586,7 @@ input[aria-invalid="true"] {
   width: 80px;
   height: 100px;
   border-radius: 20px 20px 6px 6px;
-  background: #b4232f;
+  background: var(--cape, #b4232f);
 }
 
 .hero-floor {
@@ -620,6 +620,95 @@ input[aria-invalid="true"] {
   border-radius: 999px;
   color: var(--amber);
   font-size: 0.9rem;
+}
+
+/* Small hero: a compact preview with no caption (used on Settings) */
+.hero-card--small {
+  padding: var(--space-2);
+}
+
+.hero-card--small .hero-stage {
+  height: 125px;
+  margin-bottom: 0;
+}
+
+.hero-card--small .hero {
+  scale: 0.55;
+  transform-origin: 50% 0;
+}
+
+.hero-card--small .hero-floor {
+  bottom: 6px;
+  width: 95px;
+  height: 18px;
+}
+
+/* Color picker: a row of 12 round swatches for each body part */
+.color-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+  align-items: start;
+}
+
+.color-group {
+  margin: 0 0 var(--space-2);
+  padding: 0;
+  border: 0;
+}
+
+.color-group legend {
+  margin-bottom: var(--space-1);
+  font-weight: 600;
+}
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(6, 36px);
+  gap: var(--space-1);
+}
+
+.swatch {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.swatch:hover {
+  transform: scale(1.1);
+}
+
+/* The real radio button is hidden but still focusable and read by screen readers */
+.swatch input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.swatch:has(input:checked) {
+  border-color: #fff;
+  box-shadow: 0 0 0 3px var(--violet-strong);
+}
+
+.swatch:has(input:focus-visible) {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+@media (min-width: 720px) {
+  .color-layout {
+    grid-template-columns: 200px 1fr;
+  }
+
+  .swatches {
+    grid-template-columns: repeat(12, 36px);
+  }
 }
 
 /* ---------- 9. Upgrades ---------- */

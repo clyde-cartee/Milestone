@@ -1,8 +1,10 @@
-// Settings.jsx: change the focus goal, and read the rules of the game.
+// Settings.jsx: change the focus goal, pick your hero's colors, and read the rules of the game.
 
 import { useContext, useState } from "react";
 import { GameContext } from "../GameContext.jsx";
 import { POINTS_PER_MINUTE, TASK_REWARD } from "../data/rules.js";
+import { PALETTE, PARTS, DEFAULT_COLORS } from "../data/colors.js";
+import Character from "../components/Character.jsx";
 
 function validateGoal(text) {
   const n = Number(text);
@@ -16,7 +18,7 @@ function validateGoal(text) {
 }
 
 export default function Settings() {
-  const { goal, setGoal } = useContext(GameContext);
+  const { goal, setGoal, colors, setColors, owned } = useContext(GameContext);
   const [text, setText] = useState(String(goal));
   const [error, setError] = useState("");
   const [saved, setSaved] = useState(false);
@@ -71,6 +73,43 @@ export default function Settings() {
           </ul>
         </section>
       </div>
+
+      <section className="card" aria-labelledby="colors-title" style={{ marginTop: "var(--space-3)" }}>
+        <h2 id="colors-title">Character colors</h2>
+        <div className="color-layout">
+          <Character small />
+
+          <div>
+            {PARTS.map((part) => (
+              <fieldset className="color-group" key={part.key}>
+                <legend>
+                  {part.label}
+                  {part.key === "cape" && !owned.includes("cape") && (
+                    <span className="muted"> (shows once you own the Cape)</span>
+                  )}
+                </legend>
+                <div className="swatches">
+                  {PALETTE.map((color) => (
+                    <label className="swatch" key={color.hex} style={{ background: color.hex }} title={color.name}>
+                      <input
+                        type="radio"
+                        name={`color-${part.key}`}
+                        value={color.hex}
+                        checked={colors[part.key] === color.hex}
+                        onChange={() => setColors({ ...colors, [part.key]: color.hex })}
+                        aria-label={`${part.label}: ${color.name}`}
+                      />
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+            ))}
+            <button type="button" className="btn btn--ghost" onClick={() => setColors(DEFAULT_COLORS)}>
+              Reset colors
+            </button>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

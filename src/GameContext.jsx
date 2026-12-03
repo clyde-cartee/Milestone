@@ -3,6 +3,7 @@
 
 import { createContext, useEffect, useState } from "react";
 import { POINTS_PER_MINUTE, TASK_REWARD, DEFAULT_GOAL } from "./data/rules.js";
+import { DEFAULT_COLORS } from "./data/colors.js";
 
 export const GameContext = createContext(null);
 
@@ -18,6 +19,7 @@ export function GameProvider({ children }) {
 
   // ----- Settings -----
   const [goal, setGoal] = useState(DEFAULT_GOAL); // minutes
+  const [colors, setColors] = useState(DEFAULT_COLORS); // { skin, shirt, sleeves, pants, cape }
 
   // ----- Timer -----
   // startedAt: when the current run began (null while stopped or paused)
@@ -87,6 +89,7 @@ export function GameProvider({ children }) {
         user, setUser, points,
         tasks, setTasks, owned, sessions,
         goal, setGoal,
+        colors, setColors,
         running, seconds, start, pause, cancel, finish,
         completeTask, buy,
       }}
