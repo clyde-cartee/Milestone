@@ -1,6 +1,5 @@
 // Upgrades.jsx: spend points on gear, with a confirmation step before buying.
-// Pattern from: Lecture 08 (map data into cards), Lecture 09 (state holds the chosen item)
-// and Lecture 04 (ternary for button text)
+
 import { useContext, useState } from "react";
 import { GameContext } from "../GameContext.jsx";
 import { upgrades } from "../data/upgrades.js";

@@ -1,5 +1,4 @@
 // upgrades.js: the gear your hero can buy. Sample data until there is a server.
-// Pattern from: Lecture 16 (a sample data file) and Lecture 08 (an array of objects with ids)
 export const upgrades = [
   {
     id: "sword",

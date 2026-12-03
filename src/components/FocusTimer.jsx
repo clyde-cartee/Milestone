@@ -1,6 +1,6 @@
 // FocusTimer.jsx: start, pause, finish or cancel a focus session.
 // The timer itself lives in GameContext, so it keeps going when you change pages.
-// Pattern from: Lecture 09 (onClick, ternary labels) and Sharing State (useContext)
+
 import { useContext } from "react";
 import { GameContext } from "../GameContext.jsx";
 import { POINTS_PER_MINUTE } from "../data/rules.js";

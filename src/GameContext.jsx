@@ -1,8 +1,6 @@
 // GameContext.jsx: the game's shared memory. Points, tasks, gear, sessions and the timer live here,
 // so every page can read them and the timer keeps running when you change pages.
-// Pattern from: Sharing State in React (createContext, Provider, useContext),
-// Lecture 09 (useState, never mutate) and Lecture 17 (useEffect with cleanup).
-// Not from the modules: setInterval, clearInterval, Date.now and Math. A timer needs them.
+
 import { createContext, useEffect, useState } from "react";
 import { POINTS_PER_MINUTE, TASK_REWARD, DEFAULT_GOAL } from "./data/rules.js";
 

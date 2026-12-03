@@ -1,5 +1,5 @@
 // Login.jsx: simulated log in. Only checks that both fields are filled, with one message.
-// Pattern from: Forms and Validation in React ("Sign up compared with log in")
+
 import { useContext, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { GameContext } from "../GameContext.jsx";

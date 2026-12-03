@@ -1,6 +1,5 @@
 // Tasks.jsx: add, edit and complete your tasks. Completing one pays points once.
-// Pattern from: Lecture 09 (controlled input, preventDefault, [...old, new]),
-// Lecture 05 (map + spread to update one item) and Lecture 15 (error shown with role="alert")
+
 import { useContext, useState } from "react";
 import { GameContext } from "../GameContext.jsx";
 import { TASK_REWARD } from "../data/rules.js";

@@ -1,5 +1,5 @@
 // main.jsx: the starting point. It wraps the app in the router and the game state.
-// Pattern from: Lecture 18 (BrowserRouter) and Sharing State (Provider in main.jsx)
+
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router";

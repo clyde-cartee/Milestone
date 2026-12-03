@@ -1,5 +1,5 @@
 // SampleTasks.jsx: real data from an API. Shows loading, error, or the data.
-// Pattern from: Lecture 17 (fetch in useEffect, response.ok, ignore flag, three states)
+
 // The API is JSONPlaceholder, a free practice API with no key. Its text is placeholder Latin.
 import { useContext, useEffect, useState } from "react";
 import { GameContext } from "../GameContext.jsx";

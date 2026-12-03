@@ -1,5 +1,5 @@
 // Landing.jsx: the first screen. Says what the app is and gives one clear next step.
-// Pattern from: Lecture 18, step 4 (landing page with Link) and your Milestone 1 start screen
+
 import { Link } from "react-router";
 import { POINTS_PER_MINUTE, TASK_REWARD } from "../data/rules.js";
 

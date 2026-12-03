@@ -1,7 +1,5 @@
 // Register.jsx: sign-up form with our own validation messages.
-// Pattern from: Forms and Validation in React (SignUpForm: rules, state, check on blur and submit,
-// noValidate, aria-invalid, aria-describedby) and Lecture 15 (useNavigate after a form).
-// This is a simulated account: nothing is sent anywhere and the password is never stored.
+
 import { useContext, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { GameContext } from "../GameContext.jsx";

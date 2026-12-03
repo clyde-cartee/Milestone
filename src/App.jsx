@@ -1,5 +1,5 @@
 // App.jsx: the map of the whole site. One Route per screen.
-// Pattern from: Lecture 18, steps 5, 7 and 10 (Routes, nested routes, NotFound)
+
 import { Routes, Route } from "react-router";
 import AppLayout from "./components/AppLayout.jsx";
 import Landing from "./pages/Landing.jsx";

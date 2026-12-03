@@ -1,5 +1,5 @@
 // History.jsx: every finished focus session, newest first.
-// Pattern from: Lecture 05 (spread to copy, reduce to total) and Lecture 08 (map with key)
+
 import { useContext } from "react";
 import { Link } from "react-router";
 import { GameContext } from "../GameContext.jsx";

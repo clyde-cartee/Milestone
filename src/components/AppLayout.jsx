@@ -1,5 +1,5 @@
 // AppLayout.jsx: the frame around every /app page: header, nav, points, and the Outlet.
-// Pattern from: Lecture 18, step 6 (NavLink, Outlet) and Lecture 02 (header, nav, main, footer)
+
 import { useContext } from "react";
 import { Link, NavLink, Outlet } from "react-router";
 import { GameContext } from "../GameContext.jsx";
@@ -42,7 +42,6 @@ export default function AppLayout() {
       </main>
 
       <footer className="app-footer">
-        <p>Demo: progress resets when the page reloads. Move around with the menu.</p>
       </footer>
     </div>
   );

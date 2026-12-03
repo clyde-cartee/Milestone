@@ -1,6 +1,5 @@
 // Dashboard.jsx: the main game screen: your hero, the timer, and your next quests.
-// Pattern from: Lecture 08 (a screen built from components), Lecture 09 (filter) and
-// Lecture 16 (empty state)
+
 import { useContext } from "react";
 import { Link } from "react-router";
 import { GameContext } from "../GameContext.jsx";

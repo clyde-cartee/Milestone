@@ -1,5 +1,5 @@
 // NotFound.jsx: shown for any address that matches no route.
-// Pattern from: Lecture 18, step 5 (the "*" route)
+
 import { Link } from "react-router";
 
 export default function NotFound() {

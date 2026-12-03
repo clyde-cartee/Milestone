@@ -1,5 +1,4 @@
 // Character.jsx: draws your hero with CSS shapes. Each owned upgrade adds a piece of gear.
-// Pattern from: Lecture 08 (component, map, key), Lecture 04 (ternary) and Lecture 14
 import { useContext } from "react";
 import { GameContext } from "../GameContext.jsx";
 import { upgrades } from "../data/upgrades.js";

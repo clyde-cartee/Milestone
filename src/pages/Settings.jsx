@@ -1,5 +1,5 @@
 // Settings.jsx: change the focus goal, and read the rules of the game.
-// Pattern from: Forms and Validation in React (validate on submit, message under the field)
+
 import { useContext, useState } from "react";
 import { GameContext } from "../GameContext.jsx";
 import { POINTS_PER_MINUTE, TASK_REWARD } from "../data/rules.js";

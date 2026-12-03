@@ -1,13 +1,12 @@
-# ⏳ Time Dungeon
+# Time Dungeon
 
-**Live site:** _add your Vercel link here_
+**Live site:** (https://milestone-sigma-flame.vercel.app/)
 
 Time Dungeon is a study app that turns focus time and finished tasks into points you spend
 on gear for your character. It is for college students and professionals who do a lot of
 sit-down work and want a little game to keep them going.
 
-![Time Dungeon running](screenshot.png)
-<!-- Take a screenshot of the dashboard, save it as screenshot.png in this folder. -->
+
 
 ## Run it locally
 
@@ -64,7 +63,6 @@ src/
     NotFound.jsx      *              Any unknown address
 ```
 
-Every file starts with a comment saying what it does and which lecture its pattern comes from.
 
 ## What I would build next
 
@@ -73,9 +71,6 @@ fight with your gear. Later: a community page and a store.
 
 ## AI use
 
-- **Tool:** _fill in (for example: Claude for the build plan and starter code; Copilot)_
-- **How I used it:** _fill in_
-- **What I changed:** _fill in_
-- **Not from course modules:** `setInterval`, `clearInterval`, `Date.now`, `Math`,
-  `padStart`, `slice`, `some`, `trim`, `split`, `Number.isInteger`, the `<progress>` element,
-  and CSS `transition`, `@keyframes` and `prefers-reduced-motion`.
+- Tool: I used claude code throughout the build process
+- How I used it: I used it for quick prototyping and expansion with sample code. 
+- What I changed: The entire project was an iterative process. I would generate code based on my own previous code and prompting with context. Checks and alterations followed

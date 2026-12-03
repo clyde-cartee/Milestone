@@ -1,9 +1,7 @@
 /* index.css: every style for Time Dungeon, in one file.
    Sections: 1 Theme  2 Base  3 Buttons  4 Landing  5 App frame  6 Cards and lists
              7 Forms  8 Hero drawing  9 Upgrades  10 Motion  11 Responsive
-   Patterns from: Lecture 03 (box model, flexbox, grid, media queries) and
-   Lecture 14 (contrast, spacing scale, palette roles, focus-visible).
-   Not from the modules: transition, @keyframes and prefers-reduced-motion (section 10). */
+
 
 /* ---------- 1. Theme ---------- */
 :root {
