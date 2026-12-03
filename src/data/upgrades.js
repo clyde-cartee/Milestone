@@ -13,7 +13,7 @@ export const upgrades = [
     name: "Oak Shield",
     icon: "🛡️",
     cost: 40,
-    bonus: 1,
+    bonus: 2,
     about: "Blocks distractions. Mostly.",
   },
   {
@@ -21,7 +21,7 @@ export const upgrades = [
     name: "Hero's Cape",
     icon: "🧣",
     cost: 60,
-    bonus: 1,
+    bonus: 3,
     about: "Pure style. Earned the hard way.",
   },
 ];
