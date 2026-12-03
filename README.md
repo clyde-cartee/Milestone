@@ -6,6 +6,8 @@ Time Dungeon is a study app that turns focus time and finished tasks into points
 on gear for your character. It is for college students and professionals who do a lot of
 sit-down work and want a little game to keep them going.
 
+<img width="1262" height="634" alt="Screenshot 2026-12-03 142946" src="https://github.com/user-attachments/assets/fdf6abb4-3656-477b-87f2-026fd51eda57" />
+<img width="1269" height="620" alt="Screenshot 2026-12-03 143001" src="https://github.com/user-attachments/assets/9acaf3d5-10ab-45a3-ad07-0fd51569af85" />
 
 
 ## Run it locally
