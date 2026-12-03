@@ -3,10 +3,9 @@
 
 import { useContext } from "react";
 import { GameContext } from "../GameContext.jsx";
-import { POINTS_PER_MINUTE } from "../data/rules.js";
 
 export default function FocusTimer() {
-  const { running, seconds, goal, start, pause, cancel, finish } = useContext(GameContext);
+  const { running, seconds, goal, rate, start, pause, cancel, finish } = useContext(GameContext);
 
   const mins = Math.floor(seconds / 60);
   const secs = String(seconds % 60).padStart(2, "0");
@@ -29,7 +28,7 @@ export default function FocusTimer() {
       <p className="muted">
         {goalReached
           ? "Goal reached! Press Finish to collect your points."
-          : `Earn ${POINTS_PER_MINUTE} point for every full minute.`}
+          : `Earn ${rate} ${rate === 1 ? "point" : "points"} for every full minute.`}
       </p>
 
       <div className="btn-row">

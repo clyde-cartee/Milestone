@@ -4,6 +4,7 @@
 import { createContext, useEffect, useState } from "react";
 import { POINTS_PER_MINUTE, TASK_REWARD, DEFAULT_GOAL } from "./data/rules.js";
 import { DEFAULT_COLORS } from "./data/colors.js";
+import { upgrades } from "./data/upgrades.js";
 
 export const GameContext = createContext(null);
 
@@ -26,6 +27,11 @@ export function GameProvider({ children }) {
   // ----- Settings -----
   const [goal, setGoal] = useState(() => load("goal", DEFAULT_GOAL)); // minutes
   const [colors, setColors] = useState(() => load("colors", DEFAULT_COLORS)); // { skin, shirt, sleeves, pants, cape }
+
+  // Points per minute: the starting rate plus the bonus from each owned piece of gear
+  const rate = upgrades
+    .filter((item) => owned.includes(item.id))
+    .reduce((sum, item) => sum + item.bonus, POINTS_PER_MINUTE);
 
   // ----- Saving -----
   // Runs after any of these change. The running timer is not saved.
@@ -80,7 +86,7 @@ export function GameProvider({ children }) {
     const total = banked + (running ? Date.now() - startedAt : 0);
     if (total === 0) return;
     const minutes = Math.floor(total / 60000);
-    const earned = minutes * POINTS_PER_MINUTE;
+    const earned = minutes * rate;
     setPoints(points + earned);
     setSessions([...sessions, { id: Date.now(), minutes, points: earned }]);
     cancel();
@@ -101,15 +107,27 @@ export function GameProvider({ children }) {
     setOwned([...owned, item.id]);
   }
 
+  // Reset account: put everything back to its starting value. The save effect stores the result.
+  function resetAll() {
+    cancel(); // stops the timer
+    setUser("");
+    setPoints(0);
+    setTasks([]);
+    setOwned([]);
+    setSessions([]);
+    setGoal(DEFAULT_GOAL);
+    setColors(DEFAULT_COLORS);
+  }
+
   return (
     <GameContext
       value={{
-        user, setUser, points,
+        user, setUser, points, rate,
         tasks, setTasks, owned, sessions,
         goal, setGoal,
         colors, setColors,
         running, seconds, start, pause, cancel, finish,
-        completeTask, buy,
+        completeTask, buy, resetAll,
       }}
     >
       {children}

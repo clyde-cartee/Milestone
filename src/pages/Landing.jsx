@@ -40,7 +40,7 @@ export default function Landing() {
           <li>
             <span className="step-icon" aria-hidden="true">⏳</span>
             <h3>Focus</h3>
-            <p>Start the timer while you study. Every full minute earns {POINTS_PER_MINUTE} point.</p>
+            <p>Start the timer while you study. Every full minute earns {POINTS_PER_MINUTE} point, and gear earns you more.</p>
           </li>
           <li>
             <span className="step-icon" aria-hidden="true">✅</span>

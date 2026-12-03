@@ -5,6 +5,7 @@ export const upgrades = [
     name: "Iron Sword",
     icon: "🗡️",
     cost: 20,
+    bonus: 1,
     about: "Your first real weapon. Bosses beware.",
   },
   {
@@ -12,6 +13,7 @@ export const upgrades = [
     name: "Oak Shield",
     icon: "🛡️",
     cost: 40,
+    bonus: 1,
     about: "Blocks distractions. Mostly.",
   },
   {
@@ -19,6 +21,7 @@ export const upgrades = [
     name: "Hero's Cape",
     icon: "🧣",
     cost: 60,
+    bonus: 1,
     about: "Pure style. Earned the hard way.",
   },
 ];

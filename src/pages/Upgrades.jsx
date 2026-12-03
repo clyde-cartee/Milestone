@@ -50,6 +50,7 @@ export default function Upgrades() {
               <h2>{item.name}</h2>
               <p className="muted">{item.about}</p>
               <p className="price">💎 {item.cost} points</p>
+              <p>+{item.bonus} point per minute of focus</p>
               <button
                 type="button"
                 className="btn btn--primary"

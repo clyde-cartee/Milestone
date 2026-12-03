@@ -2,7 +2,7 @@
 
 import { useContext, useState } from "react";
 import { GameContext } from "../GameContext.jsx";
-import { POINTS_PER_MINUTE, TASK_REWARD } from "../data/rules.js";
+import { POINTS_PER_MINUTE, TASK_REWARD, DEFAULT_GOAL } from "../data/rules.js";
 import { PALETTE, PARTS, DEFAULT_COLORS } from "../data/colors.js";
 import Character from "../components/Character.jsx";
 
@@ -18,10 +18,12 @@ function validateGoal(text) {
 }
 
 export default function Settings() {
-  const { goal, setGoal, colors, setColors, owned } = useContext(GameContext);
+  const { goal, setGoal, colors, setColors, owned, resetAll } = useContext(GameContext);
   const [text, setText] = useState(String(goal));
   const [error, setError] = useState("");
   const [saved, setSaved] = useState(false);
+  const [confirming, setConfirming] = useState(false);
+  const [resetMessage, setResetMessage] = useState("");
 
   function handleSubmit(event) {
     event.preventDefault();
@@ -31,6 +33,16 @@ export default function Settings() {
     if (problem === "") {
       setGoal(Number(text));
     }
+  }
+
+  function confirmReset() {
+    resetAll();
+    // The goal box keeps its own copy of the text, so reset it too
+    setText(String(DEFAULT_GOAL));
+    setError("");
+    setSaved(false);
+    setConfirming(false);
+    setResetMessage("Account reset.");
   }
 
   return (
@@ -64,11 +76,11 @@ export default function Settings() {
         <section className="card" aria-labelledby="rules-title">
           <h2 id="rules-title">Rules of the dungeon</h2>
           <ul className="rules">
-            <li>Every full minute of focus earns {POINTS_PER_MINUTE} point, paid when you press Finish.</li>
+            <li>Every full minute of focus earns {POINTS_PER_MINUTE} point to start, paid when you press Finish.</li>
             <li>Pause stops the clock. Resume picks up where you left off.</li>
             <li>Cancel ends the session with no points.</li>
             <li>Completing a task earns {TASK_REWARD} points, and each task pays only once.</li>
-            <li>Each upgrade can be bought once.</li>
+            <li>Each upgrade can be bought once and adds to your points per minute.</li>
             <li>Progress is saved in this browser. A reload resets only a timer that has not been finished.</li>
           </ul>
         </section>
@@ -109,6 +121,39 @@ export default function Settings() {
             </button>
           </div>
         </div>
+      </section>
+
+      <section className="card" aria-labelledby="reset-title" style={{ marginTop: "var(--space-3)" }}>
+        <h2 id="reset-title">Reset account</h2>
+        <p className="muted">
+          Logs you out and erases points, tasks, gear, history, goal and colors in this browser.
+        </p>
+
+        {confirming ? (
+          <>
+            <p role="alert">Reset everything? This cannot be undone.</p>
+            <div className="btn-row">
+              <button type="button" className="btn btn--primary" onClick={confirmReset}>
+                Confirm reset
+              </button>
+              <button type="button" className="btn btn--ghost" onClick={() => setConfirming(false)}>
+                Cancel
+              </button>
+            </div>
+          </>
+        ) : (
+          <button
+            type="button"
+            className="btn"
+            onClick={() => {
+              setConfirming(true);
+              setResetMessage("");
+            }}
+          >
+            Reset account
+          </button>
+        )}
+        <p role="status" className="success">{resetMessage}</p>
       </section>
     </>
   );
