@@ -31,7 +31,7 @@ the Tasks page ("Quest board"). It is free and needs no key or setup.
 | How are points earned? | 1 point per full minute of focus to start, plus 1 for each piece of gear you own, paid when you press **Finish**. A task pays 10 points when completed. |
 | Pause, cancel, reload? | Pause stops the clock and Resume continues. Cancel pays nothing. Progress is saved in this browser (localStorage). A reload resets an unfinished timer. |
 | No repeat points? | Each task has a `rewarded` flag. Once it is true, the task never pays again. |
-| Upgrades? | Iron Sword (20), Oak Shield (40), Hero's Cape (60). Each can be bought once, shows on the hero and adds 1 point per minute. |
+| Upgrades? | Iron Sword (20), Oak Shield (40), Hero's Cape (60). Each can be bought once, shows on the hero and adds points per minute. |
 
 All the numbers live in `src/data/rules.js`.
 
